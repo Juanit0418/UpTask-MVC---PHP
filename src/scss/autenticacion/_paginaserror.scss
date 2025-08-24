@@ -1,0 +1,18 @@
+@use "base/variables" as v;
+@use "base/mixins" as m;
+
+.pagina_404,
+.restringido {
+    margin-top: 5rem;
+
+    .uptask {
+        @include m.texto_degradado(v.$rojo);
+    }
+
+    .acciones {
+        justify-content: center;
+        a {
+            color: v.$rojo;
+        }
+    }
+}

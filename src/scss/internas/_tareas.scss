@@ -1,0 +1,88 @@
+@use "base/variables" as v;
+@use "base/mixins" as m;
+
+.contenedor_nueva_tarea {
+    display: flex;
+    justify-content: center;
+
+    .agregar_tarea {
+        @include m.boton(v.$cyan, v.$blanco);
+    }
+}
+
+.listado_tareas {
+    list-style: none;
+    padding: 0;
+    margin-top: 2rem;
+
+    .sin_tareas {
+        text-align: center;
+        font-weight: bold;
+        font-size: 4rem;
+        color: v.$gris;
+    }
+
+    .tarea {
+        padding: 0.5rem 2rem;
+        border-bottom: 5px solid darken(v.$grisClaro, 5%);
+        margin-bottom: 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        &:last-of-type {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+    }
+
+    p {
+        font-size: 1.4rem;
+        color: v.$negro;
+    }
+
+    .opciones {
+        display: flex;
+        gap: 1rem;
+
+        button {
+            border: none;
+            padding: 0.5rem 1rem;
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            border-radius: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .terminada {
+            background-color: v.$verde;
+        }
+
+        .en_proceso {
+            background-color: v.$azul;
+        }
+
+        .cancelada {
+            background-color: v.$naranja;
+        }
+
+        .pendiente {
+            background-color: v.$grisOscuro;
+        }
+
+        .boton_eliminar {
+            background-color: v.$rojo;
+        }
+
+        .terminada,
+        .en_proceso,
+        .cancelada,
+        .pendiente,
+        .boton_eliminar {
+            color: v.$blanco;
+        }
+
+        
+    }
+}

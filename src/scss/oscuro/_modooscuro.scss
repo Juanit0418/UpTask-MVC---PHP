@@ -1,0 +1,197 @@
+@use "base/variables" as v;
+@use "base/mixins" as m;
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: v.$grisModoOscuro;
+    color: v.$blanco;
+
+    .tag,
+    .descripcion_pagina {
+      color: v.$blanco;
+    }
+
+    .acciones {
+      a {
+        &:hover {
+          color: v.$blanco;
+        }
+      }
+    }
+
+    .tablero {
+      background-color: v.$grisModoOscuro;
+
+      .no_listado {
+        color: v.$blanco;
+  
+        a {
+          &:hover {
+            color:v.$blanco;
+          }
+        }
+      }
+
+      .modal {
+        .formulario {
+          &.nueva_tarea {
+            background-color: v.$grisModoOscuro;
+            legend {
+              color: v.$blanco;
+            }
+
+            .campo {
+              label {
+                color: v.$blanco;
+              }
+
+              input {
+                background-color: v.$grisOscuro;
+                color: v.$blanco;
+
+                &::placeholder {
+                  color: v.$blanco;
+                  opacity: 1;
+                }
+              }
+            }
+
+            .acciones {
+              input[type="submit"] {
+                background-color: v.$cyan;
+                color: v.$blanco;
+
+                &:hover {
+                  background-color: darken(v.$cyan, 10%);
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .aside {
+        background-color: darken(v.$cyan, 10%);
+
+        .contenedor_aside {
+          h2 {
+            color: v.$blanco;
+          }
+        }
+
+        .navegacion {
+
+          a {
+            color: v.$blanco;
+          }
+        }
+
+        .cerrar_sesion_mobile {
+          a {
+            color: v.$blanco;
+          }
+        }
+      }
+
+      .principal {
+
+        .barra {
+          background-color: v.$grisOscuro;
+
+          p {
+            color: v.$blanco;
+
+            strong {
+              color: v.$cyan;
+            }
+          }
+
+          a {
+            background-color: v.$cyan;
+            color: v.$blanco;
+
+            &:hover {
+              background-color: darken(v.$cyan, 10%);
+            }
+          }
+        }
+
+        .contenido {
+          .nombre_pagina {
+            color: v.$blanco;
+          }
+
+          .listado_proyectos {
+
+            .proyecto {
+              background-color: darken(v.$cyan, 10%);
+            }
+          }
+
+          .contenedor-sm {
+
+            .formulario {
+              .campo {
+                label {
+                  color: v.$blanco;
+                }
+              }
+
+              input[type="submit"] {
+                background-color: v.$cyan;
+                color: v.$blanco;
+
+                &:hover {
+                  background-color: darken(v.$cyan, 10%);
+                }
+              }
+            }
+
+            .contenedor_nueva_tarea {
+              .agregar_tarea {
+                background-color: v.$indigo;
+              }
+            }
+            .filtros {
+              background-color: v.$grisOscuro;
+
+              .filtros_inputs {
+                h2 {
+                  color: v.$cyan;
+                }
+              }
+
+              .campo {
+                label {
+                  color: v.$blanco;
+                }
+              }
+
+              input[type="radio"]{
+                accent-color: v.$cyan;
+                width: 1.5rem;
+                height: 1.5rem;
+              }
+            }
+            
+            .listado_tareas {
+      
+              .tarea {
+                
+                p {
+                  color: v.$blanco;
+                }
+
+                .opciones {
+                  button {
+                    color: v.$blanco;
+                  } // button
+                } // opciones
+              } // tarea
+            } // listado_tareas
+          } // contenedor-sm
+        } // contenido
+      } // principal
+    } // tablero
+  } // body
+} // prefers-color-scheme: dark

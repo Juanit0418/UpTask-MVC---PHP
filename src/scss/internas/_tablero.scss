@@ -1,0 +1,65 @@
+@use "base/variables" as v;
+@use "base/mixins" as m;
+
+.tablero {
+    background-color: v.$grisClaro;
+
+    @include m.tablet{
+        display: flex;
+        height: 100vh;
+    }
+
+    .principal {
+        flex: 1;
+        overflow: scroll;
+    }
+
+    .contenido {
+        margin-top: 2rem;
+        padding: 2rem;
+
+        .nombre_pagina {
+            text-align: center;
+        }
+    }
+
+    .formulario {
+        input:not([type="submit"]){
+            background-color: v.$blanco;
+        }
+
+        input[type="submit"]{
+            @include m.boton(v.$indigo, v.$blanco);
+            text-transform: uppercase;
+            font-weight: bold;
+            padding: 1rem;
+        }
+    }
+
+    .proyecto {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        .acciones {
+            display: flex;
+            column-gap: 1rem;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 0;
+
+            a {
+                @include m.boton(v.$amarillo, v.$blanco);
+                text-decoration: none;
+                padding: 0.5rem;
+            }
+
+            input[type="submit"] {
+                @include m.boton(v.$rojo, v.$blanco);
+                padding: 1.2rem;
+                border: none;
+                cursor: pointer;
+            }
+        }
+    }
+}
