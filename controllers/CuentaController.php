@@ -26,7 +26,7 @@ class CuentaController {
 
                     $resultado = $usuario->guardar();
 
-                    $correo = new Correo($usuario->correo, $usuario->nombre . " " . $usuario->apellido, $usuario->token);
+                    $correo = new Correo(s($usuario->correo), s($usuario->nombre) . " " . s($usuario->apellido), s($usuario->token));
                     $correo->enviar_confirmacion();
 
                     if($resultado){
